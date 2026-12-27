@@ -1,0 +1,799 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   1. SUNSET LAKE (Default — Luminous Frosted Twilight Glass + Soft Lavender Light)
+   Aliases legacy data-theme="pastel" and data-theme="sunset"
+   ============================================================================ */
+:root,
+[data-theme="pastel"],
+[data-theme="sunset"],
+[data-theme="pastel"][data-color-mode="dark"],
+[data-theme="sunset"][data-color-mode="dark"] {
+  --bg-outer: #161029;
+  --bg-canvas: rgba(24, 15, 42, 0.42);
+  --bg-surface: rgba(34, 22, 54, 0.58);
+  --bg-surface-strong: rgba(26, 17, 44, 0.84);
+  --bg-subtle: rgba(255, 210, 232, 0.08);
+  --bg-sidebar: rgba(28, 17, 46, 0.64);
+  --border-color: rgba(255, 195, 225, 0.20);
+  --border-strong: rgba(255, 200, 228, 0.34);
+  --topbar-bg: rgba(26, 16, 44, 0.62);
+  --topbar-ink: #faf4fc;
+  --topbar-border: rgba(255, 195, 225, 0.16);
+
+  --text-primary: #fdf6fb;
+  --text-secondary: #dfd3ea;
+  --text-muted: #ac99bd;
+
+  --accent: #f48777;
+  --accent-hover: #ff9c8e;
+  --accent-soft: rgba(244, 135, 119, 0.20);
+  --accent-glow: rgba(244, 120, 115, 0.42);
+  --accent-ink: #1d1024;
+
+  --teal: #57d6cb;
+  --teal-soft: rgba(87, 214, 203, 0.16);
+  --coral: #f48777;
+  --coral-soft: rgba(244, 135, 119, 0.20);
+  --lavender: #bea7ff;
+  --lavender-soft: rgba(190, 167, 255, 0.18);
+  --amber: #f5be6b;
+  --amber-soft: rgba(245, 190, 107, 0.18);
+  --emerald: #4ade9d;
+  --emerald-soft: rgba(74, 222, 157, 0.17);
+  --rose: #fb7185;
+  --rose-soft: rgba(251, 113, 133, 0.20);
+
+  --kpi-1-bg: linear-gradient(135deg, rgba(45, 132, 138, 0.62) 0%, rgba(30, 82, 92, 0.72) 100%);
+  --kpi-2-bg: linear-gradient(135deg, rgba(214, 98, 112, 0.64) 0%, rgba(148, 56, 86, 0.74) 100%);
+  --kpi-3-bg: linear-gradient(135deg, rgba(164, 114, 214, 0.56) 0%, rgba(92, 58, 146, 0.72) 100%);
+  --kpi-ink: #ffffff;
+
+  --chart-stroke: #57d6cb;
+  --chart-fill-start: rgba(87, 214, 203, 0.34);
+  --chart-fill-end: rgba(244, 135, 119, 0.04);
+  --bar-active: #f48777;
+  --bar-muted: rgba(255, 205, 232, 0.14);
+
+  --radius-frame: 26px;
+  --radius-card: 22px;
+  --radius-inner: 14px;
+  --radius-pill: 999px;
+
+  --glass-blur: blur(18px) saturate(140%);
+  --glass-shadow: 0 14px 38px -18px rgba(8, 3, 20, 0.68), inset 0 1px 0 rgba(255, 232, 245, 0.18);
+  --card-shadow: 0 14px 34px -18px rgba(10, 4, 24, 0.60), inset 0 1px 0 rgba(255, 224, 242, 0.14);
+  --card-shadow-hover: 0 18px 44px -16px rgba(12, 4, 28, 0.72), 0 0 24px -12px rgba(244, 135, 119, 0.35), inset 0 1px 0 rgba(255, 236, 248, 0.22);
+  --card-border-width: 1px;
+  --font-display: 'Cairo', 'Tajawal', system-ui, sans-serif;
+  --font-num: 'Cairo', system-ui, sans-serif;
+  --input-bg: rgba(20, 12, 34, 0.74);
+  --modal-bg: #1e1430;
+  --particle-color: rgba(255, 198, 214, 0.55);
+  --particle-alt: rgba(135, 228, 232, 0.42);
+}
+
+/* Light Variant — Soft Rose-Lavender Horizon Glass */
+[data-theme="pastel"][data-color-mode="light"],
+[data-theme="sunset"][data-color-mode="light"] {
+  --bg-outer: #f4eef7;
+  --bg-canvas: rgba(255, 250, 252, 0.48);
+  --bg-surface: rgba(255, 251, 254, 0.74);
+  --bg-surface-strong: rgba(255, 252, 255, 0.92);
+  --bg-subtle: rgba(68, 42, 86, 0.06);
+  --bg-sidebar: rgba(255, 250, 253, 0.78);
+  --border-color: rgba(130, 82, 132, 0.16);
+  --border-strong: rgba(130, 82, 132, 0.28);
+  --topbar-bg: rgba(255, 251, 254, 0.78);
+  --topbar-ink: #241932;
+  --topbar-border: rgba(130, 82, 132, 0.14);
+
+  --text-primary: #241932;
+  --text-secondary: #4a3a5c;
+  --text-muted: #716184;
+
+  --accent: #d95d52;
+  --accent-hover: #c24b41;
+  --accent-soft: rgba(217, 93, 82, 0.14);
+  --accent-glow: rgba(217, 93, 82, 0.28);
+  --accent-ink: #ffffff;
+
+  --teal: #1d7f7c;
+  --teal-soft: rgba(29, 127, 124, 0.12);
+  --coral: #d95d52;
+  --coral-soft: rgba(217, 93, 82, 0.14);
+  --lavender: #6d4eb8;
+  --lavender-soft: rgba(109, 78, 184, 0.13);
+  --amber: #b37115;
+  --amber-soft: rgba(179, 113, 21, 0.13);
+  --emerald: #197a54;
+  --emerald-soft: rgba(25, 122, 84, 0.12);
+  --rose: #c73c56;
+  --rose-soft: rgba(199, 60, 86, 0.13);
+
+  --kpi-1-bg: linear-gradient(135deg, #277876 0%, #3d9895 100%);
+  --kpi-2-bg: linear-gradient(135deg, #d95d52 0%, #bf495b 100%);
+  --kpi-3-bg: linear-gradient(135deg, #8b5cc4 0%, #6b43a2 100%);
+  --kpi-ink: #ffffff;
+
+  --chart-stroke: #1d7f7c;
+  --chart-fill-start: rgba(29, 127, 124, 0.24);
+  --chart-fill-end: rgba(217, 93, 82, 0.03);
+  --bar-active: #d95d52;
+  --bar-muted: rgba(68, 42, 86, 0.10);
+
+  --glass-blur: blur(18px) saturate(135%);
+  --glass-shadow: 0 12px 32px -18px rgba(48, 28, 66, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --card-shadow: 0 10px 26px -16px rgba(48, 28, 66, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  --card-shadow-hover: 0 16px 34px -16px rgba(48, 28, 66, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --input-bg: #faf7fc;
+  --modal-bg: #fefcff;
+  --particle-color: rgba(217, 118, 128, 0.28);
+  --particle-alt: rgba(128, 102, 194, 0.24);
+}
+
+/* ============================================================================
+   2. GHIBLI DUSK (Twilight Sage Forest, Lantern Gold & Warm Firefly Glass)
+   ============================================================================ */
+[data-theme="ghibli"] {
+  --bg-outer: #172620;
+  --bg-canvas: rgba(20, 34, 28, 0.44);
+  --bg-surface: rgba(24, 42, 35, 0.60);
+  --bg-surface-strong: rgba(22, 36, 30, 0.86);
+  --bg-subtle: rgba(245, 234, 200, 0.08);
+  --bg-sidebar: rgba(20, 36, 30, 0.66);
+  --border-color: rgba(190, 224, 198, 0.20);
+  --border-strong: rgba(235, 205, 134, 0.34);
+  --topbar-bg: rgba(19, 34, 28, 0.66);
+  --topbar-ink: #f8f2e2;
+  --topbar-border: rgba(190, 224, 198, 0.16);
+
+  --text-primary: #faf3e4;
+  --text-secondary: #d7dfd1;
+  --text-muted: #9eb3a3;
+
+  --accent: #ecc066;
+  --accent-hover: #f5d182;
+  --accent-soft: rgba(236, 192, 102, 0.20);
+  --accent-glow: rgba(236, 192, 102, 0.40);
+  --accent-ink: #17241d;
+
+  --teal: #7fd4b0;
+  --teal-soft: rgba(127, 212, 176, 0.17);
+  --coral: #e99a74;
+  --coral-soft: rgba(233, 154, 116, 0.18);
+  --lavender: #b9c5f0;
+  --lavender-soft: rgba(185, 197, 240, 0.17);
+  --amber: #f0c66c;
+  --amber-soft: rgba(240, 198, 108, 0.18);
+  --emerald: #83dd9b;
+  --emerald-soft: rgba(131, 221, 155, 0.17);
+  --rose: #ee8c82;
+  --rose-soft: rgba(238, 140, 130, 0.19);
+
+  --kpi-1-bg: linear-gradient(135deg, rgba(58, 118, 94, 0.68) 0%, rgba(36, 82, 66, 0.78) 100%);
+  --kpi-2-bg: linear-gradient(135deg, rgba(194, 118, 82, 0.66) 0%, rgba(140, 74, 52, 0.76) 100%);
+  --kpi-3-bg: linear-gradient(135deg, rgba(196, 148, 62, 0.66) 0%, rgba(138, 102, 38, 0.76) 100%);
+  --kpi-ink: #fff8ea;
+
+  --chart-stroke: #7fd4b0;
+  --chart-fill-start: rgba(127, 212, 176, 0.30);
+  --chart-fill-end: rgba(236, 192, 102, 0.04);
+  --bar-active: #ecc066;
+  --bar-muted: rgba(230, 242, 224, 0.15);
+
+  --radius-frame: 24px;
+  --radius-card: 20px;
+  --radius-inner: 14px;
+  --radius-pill: 999px;
+
+  --glass-blur: blur(18px) saturate(135%);
+  --glass-shadow: 0 14px 36px -18px rgba(6, 16, 12, 0.66), inset 0 1px 0 rgba(255, 244, 212, 0.16);
+  --card-shadow: 0 12px 32px -18px rgba(6, 16, 12, 0.56), inset 0 1px 0 rgba(255, 242, 208, 0.13);
+  --card-shadow-hover: 0 16px 40px -16px rgba(6, 16, 12, 0.70), 0 0 22px -12px rgba(236, 192, 102, 0.34), inset 0 1px 0 rgba(255, 246, 216, 0.22);
+  --card-border-width: 1px;
+  --font-display: 'Tajawal', 'Cairo', system-ui, sans-serif;
+  --font-num: 'Cairo', system-ui, sans-serif;
+  --input-bg: rgba(16, 26, 22, 0.78);
+  --modal-bg: #182620;
+  --particle-color: rgba(246, 218, 126, 0.68);
+  --particle-alt: rgba(154, 226, 186, 0.48);
+}
+
+[data-theme="ghibli"][data-color-mode="light"] {
+  --bg-outer: #eeeae0;
+  --bg-canvas: rgba(252, 249, 240, 0.52);
+  --bg-surface: rgba(253, 250, 242, 0.76);
+  --bg-surface-strong: rgba(254, 251, 245, 0.94);
+  --bg-subtle: rgba(45, 62, 50, 0.06);
+  --bg-sidebar: rgba(252, 249, 241, 0.80);
+  --border-color: rgba(54, 82, 64, 0.16);
+  --border-strong: rgba(54, 82, 64, 0.28);
+  --topbar-bg: rgba(251, 247, 238, 0.82);
+  --topbar-ink: #1f2e24;
+  --topbar-border: rgba(54, 82, 64, 0.14);
+  --text-primary: #1f2e24;
+  --text-secondary: #3b4f41;
+  --text-muted: #5d7062;
+  --accent: #2f6950;
+  --accent-hover: #24523e;
+  --accent-soft: rgba(47, 105, 80, 0.13);
+  --accent-glow: rgba(47, 105, 80, 0.24);
+  --accent-ink: #f8f4ea;
+  --teal: #2f6950;
+  --coral: #be6244;
+  --emerald: #2c7848;
+  --rose: #b8423f;
+  --input-bg: #fdfbf5;
+  --modal-bg: #fbf8f0;
+  --particle-color: rgba(212, 168, 72, 0.34);
+  --particle-alt: rgba(74, 138, 104, 0.25);
+}
+
+/* ============================================================================
+   3. 8-BIT VALLEY (Cozy Pixel Sunset Horizon + Crisp Stepped Glass Borders)
+   ============================================================================ */
+[data-theme="8bit"] {
+  --bg-outer: #141730;
+  --bg-canvas: rgba(18, 22, 46, 0.56);
+  --bg-surface: rgba(24, 28, 56, 0.72);
+  --bg-surface-strong: rgba(18, 22, 46, 0.90);
+  --bg-subtle: rgba(255, 228, 200, 0.08);
+  --bg-sidebar: rgba(20, 24, 50, 0.78);
+  --border-color: rgba(126, 206, 218, 0.36);
+  --border-strong: rgba(255, 198, 114, 0.68);
+  --topbar-bg: rgba(18, 21, 44, 0.80);
+  --topbar-ink: #f8f1dd;
+  --topbar-border: rgba(126, 206, 218, 0.30);
+
+  --text-primary: #faf3e0;
+  --text-secondary: #d4dcf4;
+  --text-muted: #9aa8d0;
+
+  --accent: #52dfd5;
+  --accent-hover: #7ef0e8;
+  --accent-soft: rgba(82, 223, 213, 0.20);
+  --accent-glow: rgba(82, 223, 213, 0.42);
+  --accent-ink: #0d1226;
+
+  --teal: #52dfd5;
+  --teal-soft: rgba(82, 223, 213, 0.18);
+  --coral: #ff946e;
+  --coral-soft: rgba(255, 148, 110, 0.20);
+  --lavender: #bba6ff;
+  --lavender-soft: rgba(187, 166, 255, 0.18);
+  --amber: #ffd166;
+  --amber-soft: rgba(255, 209, 102, 0.20);
+  --emerald: #52dfd5;
+  --emerald-soft: rgba(82, 223, 213, 0.18);
+  --rose: #ff7582;
+  --rose-soft: rgba(255, 117, 130, 0.20);
+
+  --kpi-1-bg: linear-gradient(180deg, rgba(84, 66, 178, 0.78) 0%, rgba(56, 44, 128, 0.86) 100%);
+  --kpi-2-bg: linear-gradient(180deg, rgba(212, 92, 74, 0.80) 0%, rgba(162, 62, 50, 0.86) 100%);
+  --kpi-3-bg: linear-gradient(180deg, rgba(214, 162, 52, 0.80) 0%, rgba(162, 116, 32, 0.86) 100%);
+  --kpi-ink: #fffaf0;
+
+  --chart-stroke: #52dfd5;
+  --chart-fill-start: rgba(82, 223, 213, 0.34);
+  --chart-fill-end: rgba(255, 148, 110, 0.04);
+  --bar-active: #ffd166;
+  --bar-muted: rgba(255, 255, 255, 0.16);
+
+  --radius-frame: 6px;
+  --radius-card: 6px;
+  --radius-inner: 4px;
+  --radius-pill: 6px;
+
+  --glass-blur: blur(12px);
+  --glass-shadow: 4px 4px 0 0 rgba(7, 9, 24, 0.72), inset 0 1px 0 rgba(255, 240, 210, 0.18);
+  --card-shadow: 4px 4px 0 0 rgba(7, 9, 24, 0.72);
+  --card-shadow-hover: 5px 5px 0 0 rgba(7, 9, 24, 0.84), 0 0 18px -6px rgba(82, 223, 213, 0.40);
+  --card-border-width: 2px;
+  --font-display: 'Cairo', system-ui, sans-serif;
+  --font-num: 'Cairo', system-ui, sans-serif;
+  --input-bg: #101428;
+  --modal-bg: #161b36;
+  --particle-color: rgba(255, 209, 102, 0.70);
+  --particle-alt: rgba(82, 223, 213, 0.62);
+}
+
+/* ============================================================================
+   4. 8-BIT FUJI SAKURA (Cozy Lo-Fi Dusk Japan — Mount Fuji & Falling Petals)
+   ============================================================================ */
+[data-theme="fuji8bit"] {
+  --bg-outer: #171628;
+  --bg-canvas: rgba(23, 22, 40, 0.50);
+  --bg-surface: rgba(26, 22, 44, 0.68);
+  --bg-surface-strong: rgba(22, 18, 38, 0.88);
+  --bg-subtle: rgba(244, 184, 196, 0.09);
+  --bg-sidebar: rgba(22, 19, 39, 0.76);
+  --border-color: rgba(244, 184, 196, 0.26);
+  --border-strong: rgba(242, 156, 181, 0.52);
+  --topbar-bg: rgba(22, 19, 38, 0.76);
+  --topbar-ink: #fdf2f6;
+  --topbar-border: rgba(244, 184, 196, 0.24);
+
+  --text-primary: #fdf3f7;
+  --text-secondary: #e8d5e1;
+  --text-muted: #b69cb1;
+
+  --accent: #f29cb5;
+  --accent-hover: #f7b2c6;
+  --accent-soft: rgba(242, 156, 181, 0.20);
+  --accent-glow: rgba(242, 156, 181, 0.38);
+  --accent-ink: #1b1326;
+
+  --teal: #5ec9a8;
+  --teal-soft: rgba(94, 201, 168, 0.18);
+  --coral: #ed8f80;
+  --coral-soft: rgba(237, 143, 128, 0.20);
+  --lavender: #c4b0f0;
+  --lavender-soft: rgba(196, 176, 240, 0.18);
+  --amber: #f5c97a;
+  --amber-soft: rgba(245, 201, 122, 0.20);
+  --emerald: #5ec9a8;
+  --emerald-soft: rgba(94, 201, 168, 0.20);
+  --rose: #f29cb5;
+  --rose-soft: rgba(242, 156, 181, 0.20);
+
+  --kpi-1-bg: linear-gradient(180deg, rgba(62, 114, 112, 0.72) 0%, rgba(38, 72, 76, 0.84) 100%);
+  --kpi-2-bg: linear-gradient(180deg, rgba(168, 86, 116, 0.72) 0%, rgba(114, 52, 82, 0.84) 100%);
+  --kpi-3-bg: linear-gradient(180deg, rgba(96, 70, 134, 0.74) 0%, rgba(56, 40, 92, 0.86) 100%);
+  --kpi-ink: #fff6f9;
+
+  --chart-stroke: #5ec9a8;
+  --chart-fill-start: rgba(94, 201, 168, 0.30);
+  --chart-fill-end: rgba(242, 156, 181, 0.04);
+  --bar-active: #f29cb5;
+  --bar-muted: rgba(244, 184, 196, 0.16);
+
+  --radius-frame: 8px;
+  --radius-card: 8px;
+  --radius-inner: 5px;
+  --radius-pill: 8px;
+
+  --glass-blur: blur(16px) saturate(135%);
+  --glass-shadow: 4px 4px 0 0 rgba(12, 10, 24, 0.62), inset 0 1px 0 rgba(255, 224, 234, 0.16);
+  --card-shadow: 4px 4px 0 0 rgba(12, 10, 24, 0.62), inset 0 1px 0 rgba(255, 224, 234, 0.10);
+  --card-shadow-hover: 5px 5px 0 0 rgba(12, 10, 24, 0.74), 0 0 20px -8px rgba(242, 156, 181, 0.42);
+  --card-border-width: 2px;
+  --font-display: 'Cairo', 'Tajawal', system-ui, sans-serif;
+  --font-num: 'Cairo', system-ui, sans-serif;
+  --input-bg: rgba(18, 15, 32, 0.84);
+  --modal-bg: #1c1830;
+  --particle-color: rgba(247, 186, 204, 0.62);
+  --particle-alt: rgba(245, 206, 138, 0.50);
+}
+
+/* OLED True-Black Override (Galaxy Tab S8 Ultra Late-Night Mode) */
+[data-oled="true"][data-color-mode="dark"],
+[data-oled="true"][data-theme="8bit"],
+[data-oled="true"][data-theme="fuji8bit"] {
+  --bg-outer: #000000;
+  --bg-canvas: rgba(6, 6, 10, 0.90);
+  --bg-surface: rgba(14, 14, 20, 0.90);
+  --bg-surface-strong: rgba(10, 10, 14, 0.96);
+  --bg-sidebar: rgba(10, 10, 14, 0.94);
+  --bg-subtle: rgba(255, 255, 255, 0.05);
+  --topbar-bg: rgba(0, 0, 0, 0.92);
+  --border-color: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --modal-bg: rgba(10, 10, 14, 0.99);
+}
+
+/* ============================================================================
+   BASE & TYPOGRAPHY
+   ============================================================================ */
+@layer base {
+  html {
+    direction: rtl;
+    font-family: 'Cairo', 'Tajawal', system-ui, sans-serif;
+    font-size: 16px;
+    background-color: var(--bg-outer);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-outer);
+    color: var(--text-primary);
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+
+  button:focus:not(:focus-visible),
+  a:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.num-theme {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme="8bit"] .desk-timer-num,
+[data-theme="fuji8bit"] .desk-timer-num {
+  letter-spacing: -0.02em;
+}
+
+html.med-cursor-active,
+html.med-cursor-active button,
+html.med-cursor-active a {
+  cursor: crosshair;
+}
+
+/* ============================================================================
+   LUMINOUS FROSTED GLASS SURFACES & GLOW UTILITIES
+   ============================================================================ */
+.glass-topbar {
+  background-color: var(--topbar-bg);
+  color: var(--topbar-ink);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  border-bottom: 1px solid var(--topbar-border);
+  box-shadow: 0 8px 30px -18px rgba(8, 3, 20, 0.55);
+}
+
+.glass-sidebar {
+  background-color: var(--bg-sidebar);
+  border: var(--card-border-width) solid var(--border-color);
+  border-radius: var(--radius-frame);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  box-shadow: 0 18px 46px -18px rgba(8, 3, 20, 0.65), inset 0 1px 0 rgba(255, 228, 245, 0.20);
+}
+
+.glass-panel {
+  background-color: var(--bg-surface);
+  border: var(--card-border-width) solid var(--border-color);
+  border-radius: var(--radius-card);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  transition: background-color 200ms ease, border-color 180ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+
+.glass-pill {
+  background-color: var(--bg-surface);
+  border: var(--card-border-width) solid var(--border-color);
+  border-radius: var(--radius-pill);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-sheet {
+  background-color: var(--bg-surface-strong);
+  border: var(--card-border-width) solid var(--border-strong);
+  border-radius: var(--radius-frame);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  box-shadow: 0 24px 60px -24px rgba(8, 3, 20, 0.62), inset 0 1px 0 rgba(255, 232, 248, 0.16);
+}
+
+.med-modal-surface {
+  background-color: var(--modal-bg);
+  color: var(--text-primary);
+  border: var(--card-border-width) solid var(--border-strong);
+  border-radius: var(--radius-card);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 28px 68px -18px rgba(6, 3, 18, 0.72), inset 0 1px 0 rgba(255, 235, 248, 0.14);
+}
+
+.med-card {
+  background-color: var(--bg-surface);
+  border: var(--card-border-width) solid var(--border-color);
+  border-radius: var(--radius-card);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.med-card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--card-shadow-hover);
+  border-color: var(--border-strong);
+}
+
+/* Signature coral-pink luminous primary CTA */
+.btn-glow-coral {
+  background: linear-gradient(135deg, #fa9584 0%, #ef737b 100%);
+  color: #1f0e1c;
+  box-shadow: 0 8px 22px -6px rgba(244, 118, 122, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+.btn-glow-coral:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 10px 28px -5px rgba(244, 118, 122, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.btn-glow-coral:active {
+  transform: scale(0.98);
+}
+
+[data-theme="ghibli"] .btn-glow-coral {
+  background: linear-gradient(135deg, #f3cd75 0%, #de9c4f 100%);
+  color: #1a241d;
+  box-shadow: 0 8px 22px -6px rgba(236, 184, 88, 0.56), inset 0 1px 0 rgba(255, 250, 224, 0.5);
+}
+
+[data-theme="8bit"] .btn-glow-coral {
+  background: linear-gradient(180deg, #64efe5 0%, #3ec0b6 100%);
+  color: #0c1226;
+  box-shadow: 3px 3px 0 0 rgba(7, 9, 24, 0.8), 0 0 18px -4px rgba(82, 223, 213, 0.55);
+}
+
+[data-theme="fuji8bit"] .btn-glow-coral {
+  background: linear-gradient(135deg, #f29cb5 0%, #ed8f80 100%);
+  color: #1b1326;
+  box-shadow: 3px 3px 0 0 rgba(12, 10, 24, 0.72), 0 0 18px -6px rgba(242, 156, 181, 0.5);
+}
+
+/* Active glowing sidebar navigation pill */
+.nav-pill-active {
+  background: linear-gradient(135deg, rgba(246, 140, 128, 0.92) 0%, rgba(226, 108, 134, 0.88) 100%);
+  color: #1f0e22;
+  box-shadow: 0 8px 24px -6px rgba(244, 118, 132, 0.58), inset 0 1px 0 rgba(255, 240, 248, 0.45);
+}
+
+[data-theme="ghibli"] .nav-pill-active {
+  background: linear-gradient(135deg, rgba(240, 196, 104, 0.94) 0%, rgba(212, 152, 74, 0.90) 100%);
+  color: #18231d;
+  box-shadow: 0 8px 22px -6px rgba(236, 192, 102, 0.52), inset 0 1px 0 rgba(255, 250, 225, 0.45);
+}
+
+[data-theme="8bit"] .nav-pill-active {
+  background: linear-gradient(180deg, #5be6dc 0%, #3bb8ae 100%);
+  color: #0d1226;
+  box-shadow: 3px 3px 0 0 rgba(7, 9, 24, 0.82), 0 0 16px -4px rgba(82, 223, 213, 0.5);
+}
+
+[data-theme="fuji8bit"] .nav-pill-active {
+  background: linear-gradient(135deg, #f29cb5 0%, #ed8f80 100%);
+  color: #1b1326;
+  box-shadow: 3px 3px 0 0 rgba(12, 10, 24, 0.72), 0 0 16px -5px rgba(242, 156, 181, 0.46);
+}
+
+/* Subtle tactical luminous top edge accent inside Bento cards */
+.hud-glow-edge {
+  position: relative;
+  overflow: hidden;
+}
+
+.hud-glow-edge::before {
+  content: '';
+  position: absolute;
+  inset-inline: 18%;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 215, 236, 0.55), transparent);
+  pointer-events: none;
+}
+
+.med-input {
+  background-color: var(--input-bg);
+  border: var(--card-border-width) solid var(--border-strong);
+  color: var(--text-primary);
+  border-radius: var(--radius-inner);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.med-input::placeholder {
+  color: var(--text-muted);
+}
+
+.med-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  outline: none;
+}
+
+.med-pill {
+  border-radius: var(--radius-pill);
+}
+
+[data-theme="8bit"] .progress-fill-segmented,
+[data-theme="fuji8bit"] .progress-fill-segmented {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 10px,
+    rgba(9, 12, 24, 0.34) 10px,
+    rgba(9, 12, 24, 0.34) 12px
+  );
+}
+
+/* Strict LTR isolation for KaTeX, clocks & numeric ratios */
+.ltr-isolate {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.ltr-isolate .katex {
+  font-size: 1.04em;
+}
+
+/* Smooth 3D Flashcard Flip */
+.flip-stage {
+  perspective: 1400px;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+/* Ambient drifting motes / fireflies */
+@keyframes float-mote {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(-12px, -22px, 0) scale(1.22);
+    opacity: 0.85;
+  }
+}
+
+.ambient-particle {
+  animation: float-mote 9s ease-in-out infinite;
+}
+
+/* Subtle UI Transitions */
+@keyframes spring-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.994); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.view-spring {
+  animation: spring-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes drawer-slide-rtl {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+.drawer-slide {
+  animation: drawer-slide-rtl 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes drawer-slide-right {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.drawer-slide-right {
+  animation: drawer-slide-right 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes toast-enter {
+  0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.97); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.toast-slide-in {
+  animation: toast-enter 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes check-pop {
+  0% { transform: scale(0.76); }
+  55% { transform: scale(1.14); }
+  100% { transform: scale(1); }
+}
+
+.checkmark-pop {
+  animation: check-pop 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes lesson-highlight {
+  0% { box-shadow: 0 0 0 0 var(--accent); background-color: var(--accent-soft); }
+  45% { box-shadow: 0 0 0 5px transparent; background-color: var(--accent-soft); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+.lesson-pulse-highlight {
+  animation: lesson-highlight 1.3s cubic-bezier(0.22, 1, 0.36, 1) 2;
+}
+
+/* Barry Minimal Pixel Companion Animations */
+.pixel-crisp {
+  image-rendering: pixelated;
+  shape-rendering: crispEdges;
+}
+
+@keyframes zzz-drift {
+  0% { opacity: 0; transform: translate3d(0, 2px, 0) scale(0.78); }
+  35% { opacity: 0.85; }
+  100% { opacity: 0; transform: translate3d(-8px, -16px, 0) scale(1.06); }
+}
+
+.zzz-float-1 { animation: zzz-drift 2.8s ease-out infinite; }
+.zzz-float-2 { animation: zzz-drift 2.8s ease-out 1.4s infinite; }
+
+@keyframes heart-pop-float {
+  0% { opacity: 0; transform: translate3d(0, 4px, 0) scale(0.5); }
+  25% { opacity: 1; transform: translate3d(-3px, -8px, 0) scale(1.1); }
+  100% { opacity: 0; transform: translate3d(6px, -26px, 0) scale(0.8); }
+}
+
+.heart-float {
+  animation: heart-pop-float 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes barry-hop {
+  0%, 100% { transform: translateY(0px); }
+  40% { transform: translateY(-9px); }
+  72% { transform: translateY(-2px); }
+}
+
+.barry-hop {
+  animation: barry-hop 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.font-quran {
+  font-family: 'Amiri', 'Cairo', serif;
+  line-height: 1.9;
+}
+
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background-color: var(--border-strong); border-radius: 999px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

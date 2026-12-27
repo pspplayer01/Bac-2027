@@ -1,0 +1,8 @@
+{
+  "name": "BAC 2027 – STUDY HUB",
+  "description": "منصة محلية متكاملة لإدارة دراسة بكالوريا الجزائر 2027 لشعبة العلوم التجريبية باللغة العربية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
